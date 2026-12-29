@@ -1,25 +1,18 @@
-# TempMail Free — Vercel (Zero Cost)
+# TempMail Free v2 — Vercel (Zero Cost, Tanpa Error CORS)
 
 Email generator sementara yang **100% gratis** tanpa custom domain, tanpa database, tanpa API key, dan tanpa environment variable.
 
-## Stack
-- **Frontend**: Plain HTML + Tailwind CSS + Alpine.js (JavaScript, tanpa TypeScript/React)
-- **Email Provider**: [Mail.gw](https://mail.gw) REST API (`https://api.mail.gw`), dipanggil langsung dari browser
-- **Hosting**: Vercel (static hosting)
+## Kenapa v2 ini pakai `/api/mail.js`?
+- Request dari browser hanya memanggil **`/api/mail`** (same-origin) → **0 error CORS**.
+- Server Vercel yang meneruskan request ke **Guerrilla Mail Public API** (`https://api.guerrillamail.com/ajax.php`) → **tidak terblokir ISP lokal**.
 
-## Cara Deploy ke Vercel
-
-1. Ekstrak folder `vercel-temp-mail-free` lalu push ke repository GitHub (bisa lewat GitHub Desktop).
-2. Import repo ke **Vercel**.
-3. Pengaturan project:
+## Cara Deploy / Update di Vercel
+1. Timpa isi repo GitHub lu dengan seluruh isi folder `vercel-temp-mail-free` ini (pastikan folder `api/`, `public/`, `package.json`, dan `vercel.json` ikut semua).
+2. Push lewat **GitHub Desktop** → Vercel akan otomatis redeploy.
+3. Pengaturan Vercel:
    - Framework Preset: **Other**
    - Build Command: *(kosongkan)*
    - Output Directory: `public`
-4. Klik **Deploy** — selesai, langsung bisa dipakai.
+   - Environment Variables: *(kosongkan)*
 
-## Catatan Penting (Sesuai Ketentuan Mail.gw)
-- **Rate limit**: 8 request/detik per IP (karena request langsung dari browser, tiap pengunjung memakai kuota IP masing-masing).
-- **Atribusi**: Link ke `https://mail.gw` di footer **jangan dihapus** (diwajibkan oleh Terms of Use Mail.gw).
-- **Larangan**: Tidak boleh dipakai untuk proxy/mirror API atau dijual ulang sebagai layanan berbayar.
-- **Keamanan**: Isi email HTML dirender di dalam `<iframe sandbox="">` supaya aman dari XSS.
-- **Sesi**: Alamat email dan token disimpan di `localStorage` browser pengguna.
+> Catatan: Kalau mau tes di lokal, jangan pakai Live Server (karena Live Server tidak menjalankan folder `api/`). Pakai `npx vercel dev` di Terminal, atau langsung push ke Vercel.
